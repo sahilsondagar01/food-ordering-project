@@ -1,0 +1,143 @@
+@import url('https://fonts.googleapis.com');
+
+/* --- ૧. એનિમેટેડ મેશ બેકગ્રાઉન્ડ (Moving Gradient) --- */
+.payment-wrapper {
+  background-color: #f8fafc;
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(37, 99, 235, 0.12) 0px, transparent 50%), 
+    radial-gradient(at 100% 0%, rgba(16, 185, 129, 0.1) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(37, 99, 235, 0.12) 0px, transparent 50%);
+  background-size: 150% 150%;
+  animation: meshMove 12s ease infinite alternate;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+@keyframes meshMove {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 100% 100%; }
+}
+
+/* --- ૨. પ્રીમિયમ ગ્લાસ કાર્ડ --- */
+.payment-card {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(25px);
+  width: 100%;
+  max-width: 420px;
+  padding: 40px;
+  border-radius: 35px;
+  border: 1px solid rgba(255, 255, 255, 1);
+  box-shadow: 0 30px 60px -15px rgba(15, 23, 42, 0.1);
+  animation: cardFadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes cardFadeIn {
+  from { opacity: 0; transform: translateY(30px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+h2 {
+  color: #0f172a;
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 25px;
+  letter-spacing: -1px;
+}
+
+/* --- ૩. એમાઉન્ટ બેનર વિથ શિમર --- */
+.amount-banner {
+  background: #f0fdf4;
+  padding: 22px;
+  border-radius: 24px;
+  text-align: center;
+  margin-bottom: 30px;
+  border: 1.5px solid #dcfce7;
+  color: #166534;
+  position: relative;
+  overflow: hidden;
+}
+
+.amount-banner strong {
+  display: block;
+  font-size: 2.2rem;
+  color: #10b981;
+  margin-top: 5px;
+  letter-spacing: -1px;
+}
+
+/* --- ૪. સ્માર્ટ ઇનપુટ ફીલ્ડ્સ --- */
+.form-body { display: flex; flex-direction: column; gap: 22px; }
+.input-box { display: flex; flex-direction: column; gap: 8px; }
+label { font-size: 0.75rem; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px; }
+
+input {
+  width: 100%;
+  padding: 16px 20px;
+  background: #ffffff;
+  border: 2px solid #f1f5f9;
+  border-radius: 18px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #0f172a;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+input:focus {
+  outline: none;
+  border-color: #2563eb;
+  background: #ffffff;
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 12px 25px -5px rgba(37, 99, 235, 0.15);
+}
+
+.flex-row { display: flex; gap: 15px; }
+
+/* --- ૫. રોયલ બ્લુ ગ્રેડિયન્ટ બટન વિથ પલ્સ --- */
+.pay-btn {
+  width: 100%;
+  padding: 20px;
+  background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+  color: white;
+  border: none;
+  border-radius: 20px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 0 15px 30px rgba(37, 99, 235, 0.25);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.pay-btn:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 20px 40px rgba(37, 99, 235, 0.35);
+  filter: brightness(1.1);
+}
+
+.pay-btn:active:not(:disabled) { transform: scale(0.97); }
+
+.pay-btn:disabled {
+  background: #cbd5e1;
+  box-shadow: none;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* બટન પર હોવર શાઇન ઇફેક્ટ */
+.pay-btn::after {
+  content: '';
+  position: absolute;
+  top: -50%; left: -60%;
+  width: 20%; height: 200%;
+  background: rgba(255, 255, 255, 0.2);
+  transform: rotate(30deg);
+  transition: 0.6s;
+}
+.pay-btn:hover::after { left: 120%; }

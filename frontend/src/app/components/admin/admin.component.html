@@ -1,0 +1,180 @@
+<div class="admin-layout">
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="brand-icon">🍔</span>
+      <div class="brand-text">
+        <div class="brand-name">FoodRush</div>
+        <div class="brand-sub">Admin Dashboard</div>
+      </div>
+    </div>
+    
+    <nav class="sidebar-nav">
+      <button class="nav-item" [class.active]="activeTab === 'dashboard'" (click)="setTab('dashboard')">
+        <span class="nav-icon">📊</span><span>Dashboard</span>
+      </button>
+      <button class="nav-item" [class.active]="activeTab === 'orders'" (click)="setTab('orders')">
+        <span class="nav-icon">📦</span><span>Orders</span>
+        <span class="nav-badge" *ngIf="stats.pendingOrders > 0">{{ stats.pendingOrders }}</span>
+      </button>
+      <button class="nav-item" [class.active]="activeTab === 'foods'" (click)="setTab('foods')">
+        <span class="nav-icon">🍕</span><span>Food Items</span>
+      </button>
+      <button class="nav-item" [class.active]="activeTab === 'users'" (click)="setTab('users')">
+        <span class="nav-icon">👥</span><span>Users List</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button routerLink="/foods" class="btn-exit">← Exit Admin</button>
+    </div>
+  </aside>
+
+  <main class="admin-main">
+    
+    <div class="global-loader" *ngIf="isLoading">
+      <div class="spinner"></div>
+    </div>
+
+    <div *ngIf="activeTab === 'dashboard'" class="tab-pane animated-in">
+      <div class="page-header">
+        <h1>Overview</h1>
+        <p class="text-muted">{{ today | date:'fullDate' }}</p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card stat-orange">
+          <div class="stat-icon">🛍️</div>
+          <div class="stat-value">{{ stats.totalOrders }}</div>
+          <div class="stat-label">Total Orders</div>
+        </div>
+        <div class="stat-card stat-yellow">
+          <div class="stat-icon">⏳</div>
+          <div class="stat-value">{{ stats.pendingOrders }}</div>
+          <div class="stat-label">Pending Orders</div>
+        </div>
+        <div class="stat-card stat-green">
+          <div class="stat-icon">💰</div>
+          <div class="stat-value">₹{{ stats.totalRevenue | number }}</div>
+          <div class="stat-label">Total Revenue</div>
+        </div>
+        <div class="stat-card stat-blue">
+          <div class="stat-icon">👥</div>
+          <div class="stat-value">{{ stats.totalUsers }}</div>
+          <div class="stat-label">Total Users</div>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <div class="section-header">
+          <h3>Recent Transactions</h3>
+          <button class="btn-link" (click)="setTab('orders')">See All</button>
+        </div>
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr><th>Order ID</th><th>Customer</th><th>Amount</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let order of recentOrders">
+                <td class="bold">#{{ order._id | slice:-6 | uppercase }}</td>
+                <td>{{ order.user?.name || 'Guest' }}</td>
+                <td class="bold">₹{{ order.totalAmount }}</td>
+                <td><span class="badge" [ngClass]="getStatusClass(order.status)">{{ order.status }}</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="activeTab === 'orders'" class="tab-pane animated-in">
+      <div class="page-header">
+        <h1>Order Management</h1>
+        <div class="search-box">
+          <input type="text" [(ngModel)]="searchUser" placeholder="Search by ID or Name..." />
+        </div>
+      </div>
+
+      <div class="filter-chips">
+        <button class="chip" *ngFor="let f of filterOptions" [class.active]="orderFilter === f" (click)="orderFilter = f">{{ f }}</button>
+      </div>
+
+      <div class="section-card no-padding">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Order ID</th><th>Customer</th><th>Items Detail</th><th>Total</th><th>Status</th><th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let order of filteredOrders">
+              <td class="bold">#{{ order._id | slice:-6 | uppercase }}</td>
+              <td>{{ order.user?.name }}<br><small>{{ order.user?.email }}</small></td>
+              <td>
+                <div class="item-summary" *ngFor="let item of order.items">
+                  {{ item.food.name }} (x{{ item.quantity }})
+                </div>
+              </td>
+              <td class="bold text-danger">₹{{ order.totalAmount }}</td>
+              <td><span class="badge" [ngClass]="getStatusClass(order.status)">{{ order.status }}</span></td>
+              <td>
+                <select class="status-select" [value]="order.status" (change)="updateStatus(order._id, $event)">
+                  <option *ngFor="let s of orderStatuses" [value]="s">{{ s }}</option>
+                </select>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div *ngIf="activeTab === 'foods'" class="tab-pane animated-in">
+      <div class="page-header">
+        <h1>Menu Inventory</h1>
+        <button class="btn-primary" (click)="openAddForm()">+ Add New Food</button>
+      </div>
+
+      <div class="foods-grid">
+        <div class="food-admin-card" *ngFor="let food of foods">
+          <div class="food-img-wrap">
+            <img [src]="food.image || 'assets/image/piazza.jpg'" (error)="$any($event.target).src='assets/image/piazza.jpg'">
+            <span class="avail-tag" [class.out]="!food.isAvailable">{{ food.isAvailable ? 'In Stock' : 'Out of Stock' }}</span>
+          </div>
+          <div class="food-info">
+            <span class="cat-label">{{ food.category }}</span>
+            <h4>{{ food.name }}</h4>
+            <div class="price-row">
+              <span class="price-val">₹{{ food.price }}</span>
+              <div class="actions">
+                <button class="btn-circle edit" (click)="openEditForm(food)">✏️</button>
+                <button class="btn-circle del" (click)="deleteFood(food._id!)">🗑️</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="activeTab === 'users'" class="tab-pane animated-in">
+      <div class="page-header">
+        <h1>Registered Users</h1>
+      </div>
+      <div class="section-card no-padding">
+        <table class="data-table">
+          <thead>
+            <tr><th>Name</th><th>Email</th><th>Role</th><th>Joined Date</th></tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let user of users">
+              <td class="bold">{{ user.name }}</td>
+              <td>{{ user.email }}</td>
+              <td><span class="role-pill" [class.admin]="user.role === 'admin'">{{ user.role }}</span></td>
+              <td>{{ user.createdAt | date:'dd MMM yyyy' }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+</div>

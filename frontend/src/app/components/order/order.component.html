@@ -1,0 +1,61 @@
+<div class="order-page">
+
+  <div>
+    <h1>Checkout Details</h1>
+    <p class="sub">Review your order and complete delivery details</p>
+
+    <div class="order-layout">
+      
+      <div class="section-card summary-section">
+        <h3>🛒 Order Summary</h3>
+        <div class="order-item-row" *ngFor="let item of cartItems">
+          <img [src]="item.food.image || 'assets/image/piazza.jpg'" class="oi-img" 
+               (error)="$any($event.target).src='assets/image/piazza.jpg'" alt="Food Image" />
+          <div class="oi-info">
+            <div class="oi-name">{{ item.food.name }}</div>
+            <div class="oi-qty">Qty: {{ item.quantity }}</div>
+          </div>
+          <div class="oi-price">₹{{ item.food.price * item.quantity }}</div>
+        </div>
+
+        <div class="summary-totals">
+          <div class="s-line"><span>Subtotal</span><span>₹{{ total }}</span></div>
+          <div class="s-line"><span>Delivery</span><span style="color:green;font-weight:600">FREE</span></div>
+          <div class="s-line grand"><span>Total Amount</span><span>₹{{ total }}</span></div>
+        </div>
+      </div>
+
+      <div class="section-card delivery-section">
+        <h3>📝 Delivery Address</h3>
+        
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" [(ngModel)]="customerName" placeholder="Enter your full name" />
+        </div>
+
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="text" [(ngModel)]="phone" placeholder="Enter 10-digit phone number" />
+        </div>
+
+        <div class="form-group">
+          <label>Delivery Address</label>
+          <textarea [(ngModel)]="address" rows="4" placeholder="House No., Street, Area, Landmark..."></textarea>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="checkout-actions">
+      <div class="error-msg" *ngIf="errorMessage">⚠️ {{ errorMessage }}</div>
+      
+      <div class="btn-group">
+        <button class="btn-clear" (click)="goBackToCart()">← Back to Cart</button>
+        <button class="btn-order" (click)="goToPayment()" [disabled]="cartItems.length === 0">
+          Proceed to Payment →
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>

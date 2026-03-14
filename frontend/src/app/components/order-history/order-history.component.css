@@ -1,0 +1,35 @@
+.history-page { max-width: 800px; margin: 30px auto; padding: 20px; font-family: sans-serif; }
+.header { text-align: center; margin-bottom: 40px; }
+
+.order-card {
+  background: white; border-radius: 15px; margin-bottom: 30px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.1); border: 1px solid #eee; overflow: hidden;
+}
+
+.card-header { padding: 15px; background: #f8f9fa; display: flex; justify-content: space-between; border-bottom: 1px solid #eee; font-size: 0.9rem; color: #666; }
+.order-id { font-weight: bold; color: #333; }
+
+/* Tracker Styling */
+.status-tracker { display: flex; justify-content: space-between; padding: 30px 20px; position: relative; }
+.status-tracker::before { content: ''; position: absolute; top: 38px; left: 50px; right: 50px; height: 3px; background: #ddd; z-index: 1; }
+
+.step { flex: 1; text-align: center; position: relative; z-index: 2; }
+.circle { width: 16px; height: 16px; background: #ccc; border-radius: 50%; margin: 0 auto 10px; border: 3px solid #fff; transition: 0.3s; }
+.step span { font-size: 0.75rem; color: #999; font-weight: bold; }
+
+.step.active .circle { background: #27ae60; transform: scale(1.2); }
+.step.active span { color: #27ae60; }
+
+/* Items List */
+.order-items { padding: 15px 20px; }
+.item-row { display: flex; align-items: center; gap: 15px; padding: 10px 0; border-bottom: 1px solid #f9f9f9; }
+.food-thumb { width: 60px; height: 60px; border-radius: 10px; object-fit: cover; }
+.item-info { flex: 1; }
+.food-name { font-weight: bold; color: #333; }
+.food-qty { font-size: 0.8rem; color: #888; }
+.item-price { font-weight: bold; color: #444; }
+
+/* Footer & Total */
+.card-footer { padding: 15px 20px; background: #fff; border-top: 1px solid #eee; text-align: right; }
+.total-label { font-weight: 600; color: #777; }
+.total-value { font-size: 1.4rem; font-weight: 800; color: #e74c3c; margin-left: 10px; }

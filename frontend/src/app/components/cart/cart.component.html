@@ -1,0 +1,49 @@
+<div class="cart-container">
+  <h2>🛒 Your Cart</h2>
+
+  <div *ngIf="items.length === 0" class="empty-cart">
+    <div class="empty-icon">🍽️</div>
+    <h3>Your cart is empty!</h3>
+    <p>Browse our menu and add something delicious.</p>
+    <a routerLink="/foods" class="btn-browse">Browse Menu</a>
+  </div>
+
+  <div *ngIf="items.length > 0">
+    <div class="cart-items">
+      <div class="cart-item" *ngFor="let item of items">
+        <img 
+          [src]="item.food.image || 'assets/image/piazza.jpg'" 
+          [alt]="item.food.name" 
+          class="item-img" 
+          (error)="$any($event.target).src='assets/image/piazza.jpg'" 
+        />
+        
+        <div class="item-details">
+          <h4>{{ item.food.name }}</h4>
+          <p class="item-price">₹{{ item.food.price }} each</p>
+        </div>
+
+        <div class="qty-control">
+          <button class="qty-btn" (click)="decrease(item.food._id)">−</button>
+          <span class="qty-value">{{ item.quantity }}</span>
+          <button class="qty-btn" (click)="increase(item.food._id)">+</button>
+        </div>
+
+        <div class="item-total">₹{{ item.food.price * item.quantity }}</div>
+        
+        <button class="btn-remove" (click)="remove(item.food._id)" title="Remove Item">✕</button>
+      </div>
+    </div>
+
+    <div class="cart-summary">
+      <div class="summary-row">
+        <span>Total Amount:</span>
+        <span class="total-price">₹{{ total }}</span>
+      </div>
+      <div class="cart-actions">
+        <button class="btn-clear" (click)="clearCart()">Clear Cart</button>
+        <button class="btn-order" [routerLink]="['/order']">Proceed to Order →</button>
+      </div>
+    </div>
+  </div>
+</div>

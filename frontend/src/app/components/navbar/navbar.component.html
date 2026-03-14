@@ -1,0 +1,32 @@
+<nav class="navbar">
+  <div class="nav-brand">
+    <a routerLink="/foods">
+      <span class="logo-icon">🍔</span>
+      FoodRush
+    </a>
+  </div>
+
+  <div class="nav-links">
+    <a routerLink="/foods" routerLinkActive="active">Menu</a>
+
+    <ng-container *ngIf="currentUser; else guestLinks">
+      <a routerLink="/cart" routerLinkActive="active" class="cart-link">
+        🛒 Cart
+        <span class="cart-badge" *ngIf="cartCount > 0">{{ cartCount }}</span>
+      </a>
+      <a routerLink="/order-history" routerLinkActive="active">My Orders</a>
+      <a routerLink="/admin" routerLinkActive="active admin-link" *ngIf="isAdmin()">⚙️ Admin</a>
+
+      <div class="user-pill">
+        <div class="user-avatar">{{ currentUser.name.charAt(0).toUpperCase() }}</div>
+        <span class="user-name">{{ currentUser.name.split(' ')[0] }}</span>
+      </div>
+      <button class="btn-logout" (click)="logout()">Logout</button>
+    </ng-container>
+
+    <ng-template #guestLinks>
+      <a routerLink="/login" routerLinkActive="active">Login</a>
+      <a routerLink="/register" routerLinkActive="active" class="btn-register">Get Started</a>
+    </ng-template>
+  </div>
+</nav>

@@ -1,0 +1,60 @@
+<div class="food-page">
+
+
+
+  <!-- Search -->
+  <div class="search-section">
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" [(ngModel)]="searchQuery" (input)="onSearch()" placeholder="Search pizza, burger, biryani..." />
+    </div>
+  </div>
+
+  <!-- Categories -->
+  <div class="category-tabs">
+    <button *ngFor="let cat of categories" class="cat-btn"
+            [class.active]="selectedCategory === cat || (cat === 'All' && !selectedCategory)"
+            (click)="onCategoryChange(cat === 'All' ? '' : cat)">
+      {{ cat }}
+    </button>
+  </div>
+
+  <!-- Results meta -->
+  <div class="results-meta" *ngIf="!isLoading">
+    Showing <span>{{ foods.length }}</span> item(s)
+    <ng-container *ngIf="selectedCategory"> in <span>{{ selectedCategory }}</span></ng-container>
+    <ng-container *ngIf="searchQuery"> for "<span>{{ searchQuery }}</span>"</ng-container>
+  </div>
+
+  <!-- Loading -->
+  <div class="page-loading" *ngIf="isLoading">
+    <div class="spinner" style="margin:0 auto"></div>
+  </div>
+
+  <!-- Grid -->
+  <div class="food-grid" *ngIf="!isLoading">
+    <div class="food-card" *ngFor="let food of foods; let i = index" [style.animation-delay]="i * 0.05 + 's'">
+      <div class="food-img-wrap">
+        <img [src]="food.image || 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&h=250&fit=crop'"
+             [alt]="food.name"
+             (error)="$any($event.target).src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&h=250&fit=crop'" />
+        <span class="cat-badge">{{ food.category }}</span>
+      </div>
+      <div class="food-body">
+        <div class="food-name">{{ food.name }}</div>
+        <div class="food-desc">{{ food.description }}</div>
+        <div class="food-footer">
+          <span class="food-price">₹{{ food.price }}</span>
+          <button class="btn-add" (click)="addToCart(food)" [class.added]="addedToCart[food._id]">
+            {{ addedToCart[food._id] ? '✓ Added!' : '+ Add to Cart' }}
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="no-results" *ngIf="foods.length === 0">
+      <p>😕 No results found</p>
+      <small>Try a different search or category</small>
+    </div>
+  </div>
+</div>

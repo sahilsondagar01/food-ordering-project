@@ -1,0 +1,119 @@
+<div class="history-page">
+
+  <div class="header">
+
+    <h1>📋 My Order History</h1>
+
+    <p>Track your food journey from kitchen to doorstep</p>
+
+  </div>
+
+
+
+  <div *ngIf="orders.length === 0" class="empty-history">
+
+    <p>You haven't ordered anything yet!</p>
+
+    <button routerLink="/foods" class="btn-order-now">Order Now</button>
+
+  </div>
+
+
+
+  <div class="orders-container" *ngIf="orders.length > 0">
+
+    <div class="order-card" *ngFor="let order of orders">
+
+      
+
+      <div class="card-header">
+
+        <span class="order-id">Order #{{ order.orderId }}</span>
+
+        <span class="order-date">{{ order.date | date:'medium' }}</span>
+
+      </div>
+
+
+
+      <div class="status-tracker">
+
+        <div class="step" [class.active]="isStepActive(order.status, 'Pending')">
+
+          <div class="circle"></div>
+
+          <span>Pending</span>
+
+        </div>
+
+        <div class="step" [class.active]="isStepActive(order.status, 'Preparing')">
+
+          <div class="circle"></div>
+
+          <span>Preparing</span>
+
+        </div>
+
+        <div class="step" [class.active]="isStepActive(order.status, 'Out for Delivery')">
+
+          <div class="circle"></div>
+
+          <span>On Way</span>
+
+        </div>
+
+        <div class="step" [class.active]="isStepActive(order.status, 'Delivered')">
+
+          <div class="circle"></div>
+
+          <span>Delivered</span>
+
+        </div>
+
+      </div>
+
+
+
+      <div class="order-items">
+
+        <div class="item-row" *ngFor="let item of order.items">
+
+          <img [src]="item.food.image || 'assets/image/piazza.jpg'" 
+
+               (error)="$any($event.target).src='assets/image/piazza.jpg'" 
+
+               class="food-thumb" />
+
+          <div class="item-info">
+
+            <div class="food-name">{{ item.food.name }}</div>
+
+            <div class="food-qty">Quantity: {{ item.quantity }}</div>
+
+          </div>
+
+          <div class="item-price">₹{{ item.food.price * item.quantity }}</div>
+
+        </div>
+
+      </div>
+
+
+
+      <div class="card-footer">
+
+        <div class="total-box">
+
+          <span class="total-label">Grand Total:</span>
+
+          <span class="total-value">₹{{ order.total }}</span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

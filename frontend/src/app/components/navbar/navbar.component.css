@@ -1,0 +1,113 @@
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--secondary);
+  padding: 0 40px;
+  height: 64px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.25);
+}
+
+.nav-brand a {
+  font-family: 'Playfair Display', serif;
+  color: white;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-brand a span.logo-icon {
+  background: var(--primary);
+  border-radius: 10px;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-links a {
+  color: rgba(255,255,255,0.65);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 8px 14px;
+  border-radius: 8px;
+  transition: all 0.2s;
+}
+
+.nav-links a:hover { color: white; background: rgba(255,255,255,0.08); }
+.nav-links a.active { color: white; background: rgba(255,107,44,0.2); }
+
+.cart-link { position: relative; }
+.cart-badge {
+  position: absolute;
+  top: 2px; right: 2px;
+  background: var(--primary);
+  color: white;
+  border-radius: 50%;
+  width: 17px; height: 17px;
+  font-size: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700;
+  animation: pulse 1.5s ease infinite;
+}
+
+.user-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 24px;
+  padding: 4px 14px 4px 6px;
+  margin-left: 6px;
+}
+
+.user-avatar {
+  width: 28px; height: 28px;
+  background: var(--primary);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700; color: white;
+}
+
+.user-name { color: rgba(255,255,255,0.8); font-size: 13px; }
+
+.btn-logout {
+  background: rgba(255,59,59,0.15);
+  color: #FF6B6B;
+  border: 1px solid rgba(255,59,59,0.25);
+  padding: 7px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.2s;
+  margin-left: 4px;
+}
+.btn-logout:hover { background: rgba(255,59,59,0.25); color: #FF4444; }
+
+.btn-register {
+  background: var(--primary) !important;
+  color: white !important;
+  font-weight: 600 !important;
+  padding: 8px 18px !important;
+}
+.btn-register:hover { background: var(--primary-dark) !important; }
+
+.admin-link {
+  background: rgba(255,184,0,0.15) !important;
+  color: #FFB800 !important;
+}
+.admin-link:hover { background: rgba(255,184,0,0.25) !important; }
